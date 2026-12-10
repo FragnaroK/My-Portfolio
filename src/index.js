@@ -19,6 +19,7 @@ const banner = `
 
 
 function main() {
+  console.clear();
   console.log(banner);
 }
 
