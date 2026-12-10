@@ -328,7 +328,7 @@ article.presentation > footer {
   }
 }
 
-@media (max-width: 457px) {
+@media (max-width: 460px) {
   article.presentation main h3 {
     text-align: center;
   }
