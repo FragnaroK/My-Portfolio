@@ -1,0 +1,30 @@
+{
+  "name": "minimal_portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "minify:js": "pnpx terser src/index.js -c -m --output public/index.js",
+    "minify:html": "pnpx html-minifier-terser --collapse-whitespace --remove-comments --minify-js true --minify-css true -o public/index.html src/index.html",
+    "minify:css": "pnpx lightningcss-cli --minify --bundle --targets \">= 0.25%\" src/styles.css -o public/styles.css",
+    "build": "mkdir -p public && yes | cp -rf src/assets public/assets && pnpm minify:html && pnpm minify:js && pnpm minify:css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss-cli": "^1.33.0",
+    "terser": "^5.51.4"
+  }
+}
